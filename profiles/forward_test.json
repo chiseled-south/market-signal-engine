@@ -1,0 +1,31 @@
+{
+  "name": "Forward Test",
+  "description": "Standard configuration for live forward testing",
+  "market": "US100",
+  "strategy": {
+    "emaShort": 50,
+    "emaLong": 200,
+    "atrPeriod": 14,
+    "atrMultiplier": 1.5
+  },
+  "risk": {
+    "riskPercent": 0.5,
+    "maxExposure": 2,
+    "minRR": 1.5,
+    "maxDailyRisk": 2.0,
+    "maxDrawdown": 5.0
+  },
+  "filters": {
+    "confidenceThreshold": 80,
+    "cooldownBars": 10
+  },
+  "sessions": {
+    "nyOpen": true,
+    "nySession": true,
+    "nyClose": true,
+    "londonSession": true
+  },
+  "alerts": {
+    "provider": "telegram"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "market-signal-engine",
+  "version": "1.0.0",
+  "description": "EMA crossover trading signal engine with ATR risk management",
+  "main": "index.js",
+  "scripts": {
+    "test": "node examples/basicUsage.js",
+    "dummy-test": "node examples/dummyAgentTest.js",
+    "forward-test": "node examples/liveForwardTest.js",
+    "setup": "node installer/setup.js",
+    "dashboard": "node dashboard/server.js",
+    "start": "node dashboard/server.js"
+  },
+  "keywords": [
+    "trading",
+    "signals",
+    "ema",
+    "crossover",
+    "forex",
+    "atr",
+    "risk-management"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

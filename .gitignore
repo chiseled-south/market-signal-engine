@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# State & Logs
+state/
+logs/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+dist/
+build/
+
+# Test
+coverage/
+.nyc_output/
+
+# Misc
+*.bak
+*.tmp

@@ -1,0 +1,31 @@
+{
+  "name": "Conservative",
+  "description": "Low risk, high confidence threshold for stable growth",
+  "market": "US100",
+  "strategy": {
+    "emaShort": 50,
+    "emaLong": 200,
+    "atrPeriod": 14,
+    "atrMultiplier": 1.5
+  },
+  "risk": {
+    "riskPercent": 0.3,
+    "maxExposure": 1,
+    "minRR": 2.0,
+    "maxDailyRisk": 1.0,
+    "maxDrawdown": 3.0
+  },
+  "filters": {
+    "confidenceThreshold": 90,
+    "cooldownBars": 15
+  },
+  "sessions": {
+    "nyOpen": true,
+    "nySession": true,
+    "nyClose": true,
+    "londonSession": false
+  },
+  "alerts": {
+    "provider": "telegram"
+  }
+}
