@@ -2,6 +2,39 @@
 
 All notable changes to market-signal-engine will be documented in this file.
 
+## [1.0.1] - 2026-06-12
+
+### Fixed
+- **Missing persistence module**: added `state/persistence.js`
+  (`PersistenceManager`), which was imported by `index.js` and the example
+  scripts but did not exist — the package crashed on import before this.
+- **PM2 config syntax error**: `deployment/ecosystem.config.js` used a `#`
+  comment (invalid in JavaScript); changed to `//`.
+- **`dummyAgentTest.js`**: added the missing `require('fs')` that caused a
+  `ReferenceError` during cleanup.
+- **Empty reports**: `reports/dailyReport.js` and `reports/weeklyReport.js`
+  read `analytics.state.tradeHistory`, but trade history lives on
+  `analytics.tradeHistory` — reports were always empty. Fixed.
+- **Position sizing wired to wrong function**: `index.js` and
+  `liveForwardTest.js` used `signalEngine.calculatePositionSize` (a different
+  signature) where `riskManager.calculatePositionSize(config, balance, signal)`
+  was intended, so sizing returned `null` and the forward test never executed a
+  trade. Fixed.
+- **Loss-streak tracking**: `analyticsEngine` reset the streak counter on losses
+  so `longestLossStreak` was always 0; now uses a signed streak that tracks both
+  win and loss runs.
+- **`NaN` in reports**: guarded `averageRR` against division by zero.
+- **WhatsApp adapter**: hardened the optional OpenClaw integration so it no
+  longer throws when the module is absent.
+- **Docs**: corrected the README quick-start command
+  (`diveAgentTest.js` → `dummyAgentTest.js`).
+
+### Added
+- `examples/demo.js` (`npm run demo`): a deterministic end-to-end demo that
+  reliably produces a signal and walks the full pipeline.
+- `QUICKSTART.md` and `start.sh` / `start.bat` launchers for non-technical users.
+- Troubleshooting section in the README.
+
 ## [1.0.0] - 2026-05-19
 
 ### Added

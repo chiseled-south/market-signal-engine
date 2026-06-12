@@ -14,7 +14,7 @@ function generateDailyReport(analytics, date = new Date()) {
   const todayStart = new Date(date);
   todayStart.setHours(0, 0, 0, 0);
   
-  const todayTrades = analytics.state.tradeHistory?.filter(t => 
+  const todayTrades = analytics.tradeHistory?.filter(t => 
     t.timestamp >= todayStart.getTime()
   ) || [];
   

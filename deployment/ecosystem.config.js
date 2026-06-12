@@ -21,7 +21,7 @@ module.exports = {
     watch: false,
     max_memory_restart: '500M',
     restart_delay: 5000,
-    cron_restart: '0 6 * * *',  # Daily restart at 6am
+    cron_restart: '0 6 * * *',  // Daily restart at 6am
     kill_timeout: 10000
   }]
 };

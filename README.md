@@ -2,6 +2,10 @@
 
 A production-grade, modular EMA crossover trading signal engine with ATR risk management.
 
+> **New here / not technical?** Read **[QUICKSTART.md](QUICKSTART.md)** — it gets
+> you running with a double-click and no coding. To see a signal immediately,
+> run `npm run demo`.
+
 ## Overview
 
 market-signal-engine is a platform-agnostic trading package that generates trade signals based on:
@@ -22,7 +26,7 @@ npm install
 node installer/setup.js
 
 # Test
-node examples/diveAgentTest.js
+node examples/dummyAgentTest.js
 
 # Run dashboard
 node dashboard/server.js
@@ -277,3 +281,29 @@ See CHANGELOG.md for version history.
 ## License
 
 MIT
+
+## Troubleshooting
+
+**`node: command not found`** — Node.js isn't installed or isn't on your PATH.
+Install the LTS build from https://nodejs.org/ and restart your terminal.
+
+**`Cannot find module 'express'` (or 'dotenv')** — Dependencies aren't installed
+yet. Run `npm install` in the project folder (the `start.sh` / `start.bat`
+launchers do this automatically on first run).
+
+**Port 3000 already in use** — Something else is using the port. Start on a
+different one, e.g. `PORT=3100 npm start` (Mac/Linux) or
+`set PORT=3100 && npm start` (Windows).
+
+**Dashboard shows all zeros / "--"** — That's expected before any trades exist.
+Run `npm run setup` to create initial state, or `npm run forward-test` to
+generate simulated activity, then refresh.
+
+**"No signal generated" from the examples** — This is normal. A 50/200 EMA
+crossover only fires the moment the fast EMA crosses the slow one, which random
+sample data rarely does. Run `npm run demo` for a deterministic example that
+always produces a signal.
+
+**Alerts not sending** — Alerts only send when configured. Copy `.env.example`
+to `.env` and fill in your Telegram bot token / chat ID or Discord webhook URL.
+Without configuration, alerts are printed to the console instead of sent.

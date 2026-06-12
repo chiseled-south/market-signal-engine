@@ -14,14 +14,14 @@
 
 const {
   generateSignal,
-  validateSignal,
-  calculatePositionSize
+  validateSignal
 } = require('../core/signalEngine');
 
 const {
   checkDailyRiskLimits,
   checkDrawdownHalt,
-  validateTradeRisk
+  validateTradeRisk,
+  calculatePositionSize
 } = require('../core/riskManager');
 
 const { CooldownManager } = require('../core/cooldownManager');
@@ -170,7 +170,7 @@ async function runForwardTest(cycles = 10) {
     
     // Risk checks
     const dailyCheck = checkDailyRiskLimits(
-      analytics.state.tradeHistory || [],
+      analytics.tradeHistory || [],
       persistence.getAccountBalance()
     );
     if (!dailyCheck.allowed) {

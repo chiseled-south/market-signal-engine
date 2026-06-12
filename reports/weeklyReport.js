@@ -16,7 +16,7 @@ function generateWeeklyReport(analytics, weekStart = new Date()) {
   start.setDate(start.getDate() - start.getDay());
   start.setHours(0, 0, 0, 0);
   
-  const weekTrades = analytics.state.tradeHistory?.filter(t =>
+  const weekTrades = analytics.tradeHistory?.filter(t =>
     t.timestamp >= start.getTime()
   ) || [];
   

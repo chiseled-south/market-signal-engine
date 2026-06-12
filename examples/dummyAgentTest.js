@@ -10,6 +10,8 @@
 
 console.log('=== Dummy Agent Test ===\n');
 
+const fs = require('fs');
+
 // Simulate a different agent loading the skill
 const {
   generateSignal,

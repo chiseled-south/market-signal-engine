@@ -53,10 +53,14 @@ async function sendAlert(signal, config) {
   const target = config.alerts?.target;
   const channel = config.alerts?.channel || 'whatsapp';
   
-  // If using OpenClaw message integration
+  // If using OpenClaw message integration (optional, off by default)
   if (config.openclaw?.enabled) {
-    const { message } = require('./../../node_modules/openclaw/index.js');
-    // Message would be sent via the integration
+    try {
+      // Optional peer integration; only loaded if the user installs it.
+      require('openclaw');
+    } catch (e) {
+      console.log('[WhatsApp] OpenClaw integration enabled but module not found:', e.message);
+    }
     console.log('[WhatsApp Alert]', message);
     return { sent: true, message };
   }

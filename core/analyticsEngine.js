@@ -49,20 +49,26 @@ class AnalyticsEngine {
     this.state.totalTrades++;
     if (isWin) {
       this.state.winningTrades++;
-      this.state.currentStreak++;
+      // Positive currentStreak = consecutive wins.
+      this.state.currentStreak = this.state.currentStreak > 0
+        ? this.state.currentStreak + 1
+        : 1;
     } else {
       this.state.losingTrades++;
-      this.state.currentStreak = 0;
+      // Negative currentStreak = consecutive losses.
+      this.state.currentStreak = this.state.currentStreak < 0
+        ? this.state.currentStreak - 1
+        : -1;
     }
-    
-    // Update streaks
+
+    // Update streaks (currentStreak is signed: >0 wins, <0 losses)
     this.state.longestWinStreak = Math.max(
       this.state.longestWinStreak,
-      isWin ? this.state.currentStreak : 0
+      this.state.currentStreak > 0 ? this.state.currentStreak : 0
     );
     this.state.longestLossStreak = Math.max(
       this.state.longestLossStreak,
-      !isWin ? Math.abs(this.state.currentStreak) : 0
+      this.state.currentStreak < 0 ? Math.abs(this.state.currentStreak) : 0
     );
     
     // Update pips/RR
@@ -165,7 +171,9 @@ class AnalyticsEngine {
       peakEquity: this.state.peakEquity,
       longestWinStreak: this.state.longestWinStreak,
       longestLossStreak: this.state.longestLossStreak,
-      averageRR: (this.state.totalRR / this.state.totalTrades).toFixed(2),
+      averageRR: this.state.totalTrades > 0
+        ? (this.state.totalRR / this.state.totalTrades).toFixed(2)
+        : '0.00',
       confidencePerformance: this.state.confidenceBuckets,
       sessionPerformance: this.state.sessions
     };

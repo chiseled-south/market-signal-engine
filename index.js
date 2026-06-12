@@ -153,10 +153,9 @@ module.exports = {
   // Core
   generateSignal: signalEngine.generateSignal,
   validateSignal: signalEngine.validateSignal,
-  calculatePositionSize: signalEngine.calculatePositionSize,
+  calculatePositionSize: riskManager.calculatePositionSize,
   calculateEMA: signalEngine.calculateEMA,
   calculateATR: signalEngine.calculateATR,
-  getSessionWeight: signalEngine.getSessionWeight,
   
   // Risk
   validateTradeRisk: riskManager.validateTradeRisk,
