@@ -1,33 +1,31 @@
 {
-  "name": "market-signal-engine",
-  "version": "1.0.1",
-  "description": "EMA crossover trading signal engine with ATR risk management",
-  "main": "index.js",
-  "scripts": {
-    "test": "node examples/basicUsage.js",
-    "demo": "node examples/demo.js",
-    "dummy-test": "node examples/dummyAgentTest.js",
-    "forward-test": "node examples/liveForwardTest.js",
-    "setup": "node installer/setup.js",
-    "dashboard": "node dashboard/server.js",
-    "start": "node dashboard/server.js"
+  "name": "Forward Test",
+  "description": "Standard configuration for live forward testing",
+  "market": "US100",
+  "strategy": {
+    "emaShort": 50,
+    "emaLong": 200,
+    "atrPeriod": 14,
+    "atrMultiplier": 1.5
   },
-  "keywords": [
-    "trading",
-    "signals",
-    "ema",
-    "crossover",
-    "forex",
-    "atr",
-    "risk-management"
-  ],
-  "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "dotenv": "^16.6.1",
-    "express": "^4.18.2"
+  "risk": {
+    "riskPercent": 0.5,
+    "maxExposure": 2,
+    "minRR": 1.5,
+    "maxDailyRisk": 2.0,
+    "maxDrawdown": 5.0
   },
-  "engines": {
-    "node": ">=14.0.0"
+  "filters": {
+    "confidenceThreshold": 80,
+    "cooldownBars": 10
+  },
+  "sessions": {
+    "nyOpen": true,
+    "nySession": true,
+    "nyClose": true,
+    "londonSession": true
+  },
+  "alerts": {
+    "provider": "telegram"
   }
 }

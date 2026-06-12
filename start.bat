@@ -1,38 +1,49 @@
-@echo off
-REM start.bat - One-step launcher for Windows
-REM
-REM Double-click this file. It will:
-REM   1. Check that Node.js is installed
-REM   2. Install dependencies the first time
-REM   3. Start the dashboard at http://localhost:3000
+/**
+ * reports/dailyReport.js - Daily performance report generator
+ */
 
-cd /d "%~dp0"
+function generateDailyReport(analytics, date = new Date()) {
+  const report = {
+    date: date.toISOString().split('T')[0],
+    generated: new Date().toISOString(),
+    summary: {},
+    details: {}
+  };
+  
+  // Today filter
+  const todayStart = new Date(date);
+  todayStart.setHours(0, 0, 0, 0);
+  
+  const todayTrades = analytics.tradeHistory?.filter(t => 
+    t.timestamp >= todayStart.getTime()
+  ) || [];
+  
+  // Summary
+  report.summary = {
+    tradesCount: todayTrades.length,
+    wins: todayTrades.filter(t => t.pnl > 0).length,
+    losses: todayTrades.filter(t => t.pnl < 0).length,
+    totalPnl: todayTrades.reduce((sum, t) => sum + t.pnl, 0),
+    winRate: todayTrades.length > 0 
+      ? (todayTrades.filter(t => t.pnl > 0).length / todayTrades.length * 100).toFixed(1) + '%'
+      : 'N/A'
+  };
+  
+  // Session breakdown
+  const sessionStats = {};
+  todayTrades.forEach(t => {
+    const session = t.session || 'unknown';
+    if (!sessionStats[session]) {
+      sessionStats[session] = { trades: 0, pnl: 0 };
+    }
+    sessionStats[session].trades++;
+    sessionStats[session].pnl += t.pnl;
+  });
+  report.details.sessions = sessionStats;
+  
+  return report;
+}
 
-echo ================================================
-echo   market-signal-engine launcher
-echo ================================================
-
-where node >nul 2>nul
-if errorlevel 1 (
-  echo.
-  echo ERROR: Node.js is not installed.
-  echo Install the LTS version from https://nodejs.org/ and run this again.
-  echo.
-  pause
-  exit /b 1
-)
-
-for /f "delims=" %%v in ('node --version') do echo Node.js version: %%v
-
-if not exist "node_modules" (
-  echo.
-  echo First run - installing dependencies ^(this needs internet, ~30s^)...
-  call npm install
-)
-
-echo.
-echo Starting dashboard... open http://localhost:3000 in your browser.
-echo Press Ctrl+C in this window to stop it.
-echo.
-call npm start
-pause
+module.exports = {
+  generateDailyReport
+};
